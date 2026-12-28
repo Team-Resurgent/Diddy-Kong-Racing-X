@@ -2099,12 +2099,7 @@ void hud_race_start(s32 countdown, s32 updateRate) {
             gCurrentHud->entry[HUD_RACE_START_GO].raceStartGo.musicStartTimer[gHudCurrentViewport] += updateRate;
             if (gCurrentHud->entry[HUD_RACE_START_GO].raceStartGo.musicStartTimer[gHudCurrentViewport] >= 60) {
                 if (gRaceStartShowHudStep == 4) {
-                    // Mute background music in 3/4 player.
-                    if (cam_get_viewport_layout() > TWO_PLAYERS) {
-                        music_play(SEQUENCE_NONE);
-                    } else {
-                        level_music_start(1.0f);
-                    }
+                    level_music_start(1.0f);
                     sound_play(SOUND_WHOOSH1, NULL);
                     gRaceStartShowHudStep++;
                 }
